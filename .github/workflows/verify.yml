@@ -25,9 +25,15 @@ jobs:
           version: 10.12.3
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Verify
         run: pnpm workshop:check && pnpm typecheck && pnpm test && pnpm build && pnpm pack:check
+      - name: Run the packed plugin in an isolated DSH Web profile
+        run: |
+          export DSH_TEST_ROOT="$RUNNER_TEMP/host"
+          npm install --prefix "$DSH_TEST_ROOT" --no-audit --no-fund --ignore-scripts @deepseek-ai/dsh@0.3.0-rc.4 @deepseek-ai/dsh-llm-mock-server@0.3.0-rc.4 playwright@1.61.1
+          "$DSH_TEST_ROOT/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/verify-web.mjs

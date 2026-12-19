@@ -16,7 +16,7 @@
 
 ## 快速开始
 
-前置：Node ≥ 22、pnpm。开发依赖使用 npm 上与 DSH `next` 通道匹配的精确版本；
+前置：Node 24.22.3+、pnpm。开发依赖使用 npm 上与 DSH `next` 通道匹配的精确版本；
 运行时仍由宿主提供相同兼容范围内的 peer dependencies。
 
 ```sh
@@ -35,23 +35,20 @@ pnpm fetch:ruffle
 ```
 
 仓库不复制 DSH 实现源码，也不依赖固定的本机目录。开发依赖从公共 npm registry
-匿名读取，CI 不需要 GitHub 或 npm 认证。类型检查直接使用精确 RC.6 包校验真实接口；运行时实现由宿主注入。本项目保留
+匿名读取，CI 不需要 GitHub 或 npm 认证。类型检查直接使用精确 0.3.0-rc.4 包校验真实接口；运行时实现由宿主注入。本项目保留
 `private: true`，发布物通过 Git source 安装，不承诺将本插件发布为公共 npm 包。
 
 ### 装进 DSH
 
-7d7d 是 Web UI 扩展，必须装在包含精确
-`@deepseek-ai/dsh-web-app@0.1.0-rc.6` 的 Web Profile 上；裸 Profile 不提供它依赖的
-`webServer` 和客户端插槽服务。把 `cordis.patch.yml` 的内容并入该 Web Profile 层，或使用
-`dsh.plugin.json` 清单安装：
+在 DSH `0.3.0-rc.4` 的 Web 配置中安装。先按上文构建，再执行下列命令。安装器会自动加载 `cordis.patch.yml`。
 
-```yaml
-- insert:
-    - id: 7d7d
-      name: '@mattheliu/7d7d'
+```sh
+npm pack --ignore-scripts
+dsh plugin --profile web add ./mattheliu-7d7d-0.4.0-rc.3.tgz --ignore-scripts
+dsh --profile web
 ```
 
-重启 `dsh web` 后，打开任意会话，标签栏出现 **7D7D** 标签（chat / Trajectory 之后）。首次运行会把 `seed-games/` 里的 9 款示例游戏拷进 `~/.dsh/7d7d/games/`，并自动从社区目录同步游戏。
+打开任意会话，标签栏出现 **7D7D** 标签（chat / Trajectory 之后）。首次运行会把 `seed-games/` 里的 9 款示例游戏拷进 `~/.dsh/7d7d/games/`，并自动从社区目录同步游戏。
 
 ## 让模型造游戏
 
@@ -187,7 +184,7 @@ vendor/ruffle/        自托管 Ruffle 说明与本地版本化运行目录
 pnpm typecheck   # tsc 全量类型检查
 pnpm test        # vitest（manifest / 静态服务 / 社区同步 / 服务器集成）
 pnpm build       # tsdown 双端打包
-pnpm workshop:check # 校验公开 Workshop 声明、RC.6 依赖和证据路径
+pnpm workshop:check # 校验公开 Workshop 声明、0.3.0-rc.4 依赖和证据路径
 ```
 
 ## Roadmap

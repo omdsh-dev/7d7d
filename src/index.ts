@@ -40,7 +40,7 @@ export interface Config {
   communityCatalogUrl?: string
 }
 
-export const Config: z<Config> = z.object({
+export const Config = z.object({
   root: z.string().default(''),
   seed: z.boolean().default(true),
   syncCommunity: z.boolean().default(true),
@@ -118,7 +118,7 @@ export function apply(ctx: Context, config: Config): void {
     void router.sync()
     writeHarnessProbe('ready.json', {
       capability: HARNESS_CAPABILITY,
-      version: '0.4.0-rc.2',
+      version: '0.4.0-rc.3',
       routes: [MOUNT_BASE, SERVER_INFO_PATH],
       pid: process.pid,
     })
@@ -128,7 +128,7 @@ export function apply(ctx: Context, config: Config): void {
       disposeInfo()
       writeHarnessProbe('disposed.json', {
         capability: HARNESS_CAPABILITY,
-        version: '0.4.0-rc.2',
+        version: '0.4.0-rc.3',
         pid: process.pid,
       })
     }

@@ -44,7 +44,7 @@ describe('Workshop lifecycle probe', () => {
     const ready = JSON.parse(await readFile(join(probe, 'ready.json'), 'utf8'))
     expect(ready).toMatchObject({
       capability: HARNESS_CAPABILITY,
-      version: '0.4.0-rc.2',
+      version: '0.4.0-rc.3',
       routes: [MOUNT_BASE, SERVER_INFO_PATH],
     })
 
@@ -52,6 +52,6 @@ describe('Workshop lifecycle probe', () => {
     cleanup?.()
     expect(disposed).toBe(2)
     const stopped = JSON.parse(await readFile(join(probe, 'disposed.json'), 'utf8'))
-    expect(stopped).toMatchObject({ capability: HARNESS_CAPABILITY, version: '0.4.0-rc.2' })
+    expect(stopped).toMatchObject({ capability: HARNESS_CAPABILITY, version: '0.4.0-rc.3' })
   })
 })
