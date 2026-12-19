@@ -1,3 +1,5 @@
+import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@deepseek-ai/dsh-api-session-controller/client'
 /**
  * 7d7d 浏览器半端：注册 conversation.view 槽条目 —— 会话标签栏
  * chat / Trajectory 之后出现 7D7D 标签，点击即在对话列内打开游戏门户。
@@ -6,7 +8,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-client-runtime/client'
+import type { SessionId } from '@deepseek-ai/dsh-client-connection/client'
 // Type-only: 把 conversation.view 槽行声明拉进类型图（register 调用才能过类型检查）。
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import { PortalView, type PortalViewInjected } from './PortalView.tsx'

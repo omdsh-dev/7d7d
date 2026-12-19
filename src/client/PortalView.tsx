@@ -7,7 +7,7 @@
  * @module 7d7d/client/portal
  */
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ConvViewProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots'
 import type { GameMeta, Manifest } from '../types.ts'
@@ -60,11 +60,20 @@ interface SyncResult {
  * @param _props - 框架标准会话 kit（本视图不使用）。
  * @returns 门户视图。
  */
-export function PortalView(_props: ConvViewProps & InjectFace<PortalViewInjected>): JSX.Element {
+export function PortalView(_props: ConvViewProps & InjectFace<PortalViewInjected>): React.JSX.Element {
   const [manifest, setManifest] = useState<Manifest | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [category, setCategory] = useState('全部')
   const [current, setCurrent] = useState<GameMeta | null>(null)
+  const returnTo = useRef<HTMLButtonElement | null>(null)
+  const back = useRef<HTMLButtonElement | null>(null)
+  useEffect(() => {
+    if (current) back.current?.focus()
+    else if (returnTo.current) {
+      returnTo.current.focus()
+      returnTo.current = null
+    }
+  }, [current])
   const [syncing, setSyncing] = useState(false)
   const [syncNote, setSyncNote] = useState<string | null>(null)
 
@@ -104,18 +113,17 @@ export function PortalView(_props: ConvViewProps & InjectFace<PortalViewInjected
 
   return (
     <div className="d7d7-view" role="region" aria-label="7d7d 游戏门户">
-      <header className="d7d7-header">
+      <header className="d7d7-header" inert={current !== null}>
         <div className="d7d7-title">
           <span className="d7d7-logo">🎮 7D7D</span>
           <span className="d7d7-subtitle">游戏门户 · 本地 + 社区</span>
         </div>
-        <div className="d7d7-categories" role="tablist" aria-label="游戏分类">
+        <div className="d7d7-categories" role="group" aria-label="游戏分类">
           {categories.map((name) => (
             <button
               key={name}
               type="button"
-              role="tab"
-              aria-selected={category === name}
+              aria-pressed={category === name}
               className={category === name ? 'd7d7-chip d7d7-chip-active' : 'd7d7-chip'}
               onClick={() => { setCategory(name) }}
             >
@@ -145,10 +153,10 @@ export function PortalView(_props: ConvViewProps & InjectFace<PortalViewInjected
         </div>
       </header>
 
-      <main className="d7d7-body">
-        {syncNote !== null && <div className="d7d7-sync-note">{syncNote}</div>}
+      <div className="d7d7-body" inert={current !== null}>
+        {syncNote !== null && <div className="d7d7-sync-note" role="status">{syncNote}</div>}
         {error !== null && (
-          <div className="d7d7-error">
+          <div className="d7d7-error" role="alert">
             <p>门户加载失败：{error}</p>
             <p className="d7d7-error-hint">请确认 7d7d 插件已在 profile 中启用，并刷新页面重试。</p>
           </div>
@@ -160,7 +168,7 @@ export function PortalView(_props: ConvViewProps & InjectFace<PortalViewInjected
         {error === null && shown.length > 0 && (
           <div className="d7d7-grid">
             {shown.map((game) => (
-              <button key={`${game.source}-${game.slug}`} type="button" className="d7d7-card" onClick={() => { setCurrent(game) }}>
+              <button key={`${game.source}-${game.slug}`} type="button" className="d7d7-card" onClick={event => { returnTo.current = event.currentTarget; setCurrent(game) }}>
                 <div className="d7d7-card-cover">
                   {game.cover !== null
                     ? <img src={`${BASE}/g/${encodeURIComponent(game.slug)}/${game.cover}`} alt={game.title} loading="lazy" />
@@ -176,12 +184,18 @@ export function PortalView(_props: ConvViewProps & InjectFace<PortalViewInjected
             ))}
           </div>
         )}
-      </main>
+      </div>
 
       {current !== null && (
-        <div className="d7d7-player-panel" role="dialog" aria-label={current.title}>
+        <div className="d7d7-player-panel" role="dialog" aria-label={current.title}
+          onKeyDown={event => {
+            if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
+              event.stopPropagation()
+              setCurrent(null)
+            }
+          }}>
           <header className="d7d7-header d7d7-header-player">
-            <button type="button" className="d7d7-back" onClick={() => { setCurrent(null) }} aria-label="返回游戏列表">← 返回</button>
+            <button type="button" ref={back} className="d7d7-back" onClick={() => { setCurrent(null) }} aria-label="返回游戏列表">← 返回</button>
             <div className="d7d7-title">
               <span className="d7d7-logo">{current.emoji} {current.title}</span>
               <span className="d7d7-subtitle">{current.description}</span>

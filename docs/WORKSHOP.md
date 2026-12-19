@@ -1,7 +1,7 @@
 # Workshop declaration and evidence boundary
 
 This document describes the author-declared installation and permission model for the fixed `7d7d`
-source. It is input to Workshop review; it is not an RC.6 verification report or Registry admission.
+source. It is input to Workshop review; it is not a 0.3.0-rc.4 verification report or Registry admission.
 
 ## Integration type
 
@@ -17,7 +17,7 @@ Removal must delete the package and reconcile the bundle list. Recovery must res
 generation byte-for-byte. These statements define required tests; they do not assert those tests passed.
 
 `7d7d` is a Web UI extension, so the candidate must be composed on the exact
-`@deepseek-ai/dsh-web-app@0.1.0-rc.6` bundle. A bare Profile does not provide the `webServer` and
+`@deepseek-ai/dsh-web-app@0.3.0-rc.4` bundle. A bare Profile does not provide the `webServer` and
 client-slot services that the plugin declares as peers. The Harness must record that Web base in its
 plan and must not interpret a bare-Profile service wait as a plugin failure.
 
@@ -38,13 +38,13 @@ script and is never executed by Workshop installation.
 
 Admission still requires all of the following at one new public commit:
 
-1. exact `@deepseek-ai/dsh@0.1.0-rc.6` candidate Profile installation on
-   `@deepseek-ai/dsh-web-app@0.1.0-rc.6`;
+1. exact `@deepseek-ai/dsh@0.3.0-rc.4` candidate Profile installation on
+   `@deepseek-ai/dsh-web-app@0.3.0-rc.4`;
 2. config composition showing the `7d7d` entry;
 3. live registration and invocation of the named `/7d7d/api/manifest.json` capability;
 4. injected candidate failure with current Profile unchanged;
 5. disable, remove, update, and previous-generation recovery;
 6. independent human trust review and a separate admission change.
 
-Until that evidence exists, seamless installation, failure isolation, and RC.6 compatibility remain
+Until that evidence exists, seamless installation, failure isolation, and 0.3.0-rc.4 compatibility remain
 unknown even though the package manifest declares the intended adapter contract.
