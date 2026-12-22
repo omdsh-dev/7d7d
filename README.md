@@ -184,7 +184,7 @@ vendor/ruffle/        自托管 Ruffle 说明与本地版本化运行目录
 pnpm typecheck   # tsc 全量类型检查
 pnpm test        # vitest（manifest / 静态服务 / 社区同步 / 服务器集成）
 pnpm build       # tsdown 双端打包
-pnpm workshop:check # 校验公开 Workshop 声明、0.3.0-rc.4 依赖和证据路径
+pnpm workshop:check # 校验公开 Workshop 声明、DSH 声明范围（>=0.3.0-rc.4 <=0.3.0，实测 0.3.0-rc.4）和证据路径
 ```
 
 ## Roadmap
