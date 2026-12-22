@@ -7,7 +7,7 @@
   "packageManager": "pnpm@10.12.3",
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "0.3.0-rc.4"
+    "dsh": ">=0.3.0-rc.4 <=0.3.0"
   },
   "description": "7d7d —— 7k7k 风格的 DSH 游戏门户：在 Web UI 内生成、同步并游玩 HTML5 与自托管 Ruffle Flash 小游戏。",
   "keywords": [
@@ -97,10 +97,10 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.1",
-    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-host-webserver": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-connection": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-conversation": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.3.0-rc.4 <=0.3.0",
     "@deepseek-ai/schemastery": "~3.20.1"
   },
   "devDependencies": {
